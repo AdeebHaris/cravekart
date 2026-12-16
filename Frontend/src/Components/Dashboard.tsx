@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import logoImg from '../assets/2f15426f-6ef2-41a6-937d-49013145f964-removebg-preview.png';
 import { Link, useNavigate } from 'react-router-dom';
 import { authService } from '../Services/authService';
 import apiClient from '../Services/apiClient';
@@ -133,7 +134,7 @@ export default function FoodDashAdmin() {
       >
         <div className="px-4 py-4 border-b border-gray-800 flex items-center gap-2.5">
           <Link to="/">
-            <img src="src/assets/2f15426f-6ef2-41a6-937d-49013145f964-removebg-preview.png" alt="Logo" className="w-12" />
+            <img src={logoImg} alt="Logo" className="w-12" />
           </Link>
           <span className="text-white font-extrabold text-sm flex-1">CraveKart</span>
           <button

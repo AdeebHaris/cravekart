@@ -1,4 +1,5 @@
 import { useAuth0 } from "@auth0/auth0-react"
+import logoImg from '../assets/2f15426f-6ef2-41a6-937d-49013145f964-removebg-preview.png'
 import { Link, useLocation } from 'react-router-dom'
 import Themetoggle from './Themetoggle'
 import { useAppSelector, useAppDispatch } from './Hooks/hooks'
@@ -228,7 +229,7 @@ export default function Header() {
       <div className="shrink-0">
         <Link to='/' className="flex items-center gap-2.5">
           <img
-            src="src/assets/2f15426f-6ef2-41a6-937d-49013145f964-removebg-preview.png"
+            src={logoImg}
             alt="Logo"
             className="w-16 sm:w-20 h-auto p-1 object-contain"
           />

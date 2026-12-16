@@ -1,5 +1,8 @@
-export const DARK_BG = './src/assets/bg.png';
-export const LIGHT_BG = './src/assets/315892d1-0739-4e2f-a95e-1a5b6f95bd68.png';
+import darkBg from '../assets/bg.png';
+import lightBg from '../assets/315892d1-0739-4e2f-a95e-1a5b6f95bd68.png';
+
+export const DARK_BG = darkBg;
+export const LIGHT_BG = lightBg;
  
 
 export const FOOD_CATEGORIES = [
