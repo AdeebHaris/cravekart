@@ -1,3 +1,5 @@
+const GROQ_MODEL = 'openai/gpt-oss-120b';
+
 const pureVegKeywords = [
   'krishna', 'sree krishna', 'sri krishna', 'udupi', 'udipi', 'saravana',
   'saravana bhavan', 'govinda', 'govindas', 'sattvik', 'satvik', 'jain',
@@ -63,7 +65,7 @@ Generate 14 to 18 items for "${restaurantName}".`;
       'Authorization': `Bearer ${process.env.GROQ_API_KEY}`
     },
     body: JSON.stringify({
-      model: 'llama-3.3-70b-versatile',
+      model: GROQ_MODEL,
       messages: [{ role: 'user', content: promptContent }],
       temperature: 0.5,
     })
@@ -146,7 +148,7 @@ Now write 4 in that same style for "${itemName}" (${vegLabel}). Return ONLY a JS
       'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
     },
     body: JSON.stringify({
-      model: 'llama-3.3-70b-versatile',
+      model: GROQ_MODEL,
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userPrompt },
@@ -252,7 +254,7 @@ No markdown tags, no code block backticks, no extra text.`;
         'Authorization': `Bearer ${process.env.GROQ_API_KEY}`
       },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: GROQ_MODEL,
         messages: [{ role: 'user', content: prompt }],
         temperature: 0.1
       })

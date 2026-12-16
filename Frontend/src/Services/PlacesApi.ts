@@ -25,7 +25,7 @@ export const fetchRestaurants = async (lat: number, lng: number): Promise<Restau
     const allResults: Restaurant[] = []
     const callback = (
       results: google.maps.places.PlaceResult[] | null,
-      status: google.maps.places.PlacesServiceStatus,
+      status: string,
       pagination: google.maps.places.PlaceSearchPagination | null
     ) => {
       if (status !== 'OK' || !results) {

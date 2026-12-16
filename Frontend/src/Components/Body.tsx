@@ -19,7 +19,7 @@ export default function Body() {
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
   const { isDark } = useTheme()
-  const { list, loading } = useAppSelector((state) => state.restaurants)
+  const { loading } = useAppSelector((state) => state.restaurants)
 
 
   const [bgImage, setBgImage] = useState<string>(
@@ -29,7 +29,7 @@ export default function Body() {
 
 
   const popularRestaurants = useAppSelector((state) =>
-    state.restaurants.list.filter((r) => r.rating > 4)
+    state.restaurants.list.filter((r) => (r.rating ?? 0) > 4)
   )
 
   const handleSearchClick = () => {

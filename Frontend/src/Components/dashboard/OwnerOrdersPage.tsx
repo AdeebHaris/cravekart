@@ -165,7 +165,7 @@ export default function OwnerOrdersPage() {
       }
     };
 
-    eventSource.onerror = (err) => {
+    eventSource.onerror = () => {
       console.warn('SSE connection interrupted, retrying connection...');
     };
 

@@ -19,7 +19,7 @@ interface CartItem {
 }
 
 const savedCart = localStorage.getItem('cart')
-const initialState = savedCart ? JSON.parse(savedCart) : { items: []}
+const initialState: { items: CartItem[] } = savedCart ? JSON.parse(savedCart) : { items: [] }
 
 
 export const loadCart = createAsyncThunk(

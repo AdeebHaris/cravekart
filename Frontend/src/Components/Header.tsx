@@ -121,8 +121,7 @@ export default function Header() {
 
 
 
-  const { isAuthenticated: auth0Authenticated, loginWithRedirect, logout, user: auth0User, isLoading } = useAuth0()
-  const handleLogin = () => loginWithRedirect()
+  const { isAuthenticated: auth0Authenticated, logout, user: auth0User, isLoading } = useAuth0()
   const handleLogout = async () => {
     if (auth0Authenticated) {
       dispatch(clearCartLocal())

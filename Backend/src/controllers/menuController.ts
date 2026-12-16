@@ -7,24 +7,29 @@ import { parseSearchQueryWithGroq } from '../services/menuServices';
 import { searchMenuItemsWithAIFilters } from '../Repository/menuRepository';
 
 export const getMenu = async (req:Request, res:Response) => {
-  const restaurantName = String(req.params.restaurantName);
-  
-  const restaurantId = await getRestaurantId(restaurantName);
-  if (!restaurantId) {
-    return res.status(404).json({ error: 'Restaurant not found' });
-  }
-  
-  let items = await getMenuItem(restaurantId);
+  try {
+    const restaurantName = String(req.params.restaurantName);
+    
+    const restaurantId = await getRestaurantId(restaurantName);
+    if (!restaurantId) {
+      return res.status(404).json({ error: 'Restaurant not found' });
+    }
+    
+    let items = await getMenuItem(restaurantId);
 
- 
-  if (!items || items.length === 0) {
-    console.log(`No menu found for "${restaurantName}". Generating via Groq AI...`);
-    const generatedItems = await fetchMenuFromGroq(restaurantName);
-    await saveMenuItems(restaurantId, generatedItems);
-    items = await getMenuItem(restaurantId);
-  }
+   
+    if (!items || items.length === 0) {
+      console.log(`No menu found for "${restaurantName}". Generating via Groq AI...`);
+      const generatedItems = await fetchMenuFromGroq(restaurantName);
+      await saveMenuItems(restaurantId, generatedItems);
+      items = await getMenuItem(restaurantId);
+    }
 
-  res.json(items);
+    res.json(items);
+  } catch (error) {
+    console.error('Get menu error:', error);
+    res.status(500).json({ error: 'Failed to fetch menu' });
+  }
 };
 
 // export const saveMenu = async (req: Request, res: Response) => {

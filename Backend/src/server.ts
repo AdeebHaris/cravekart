@@ -7,11 +7,16 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors({ origin: process.env.FRONTEND_ORIGIN, credentials: true }))
+const allowedOrigins = process.env.FRONTEND_ORIGIN
+  ? process.env.FRONTEND_ORIGIN.split(',').map((origin) => origin.trim().replace(/\/$/, ''))
+  : [];
+
+app.use(cors({ origin: allowedOrigins.length > 0 ? allowedOrigins : true, credentials: true }));
 
 app.use(express.json());
 
-app.use('/api', router)
+app.use('/api', router);
 
+const PORT = Number(process.env.PORT) || 5000;
 
-app.listen(5000,()=> console.log(`server is running on port 5000`))
+app.listen(PORT, () => console.log(`server is running on port ${PORT}`));
